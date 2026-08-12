@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDIFLIX</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<!-- CONTEÚDO -->
+<main class="container">
+
+    <a href="index.html" class="voltar">
+        ← Voltar
+    </a>
+
+    <h1>Filmes</h1>
+
+    <p class="subtitulo">
+        Confira nosso catálogo de Séries
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Gênero</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabelaSeries">
+        </tbody>
+
+    </table>
+    
+</main>
+
+<script>
+
+        // Busca os filmes no servidor
+        fetch("/Series")
+
+        // Converte a resposta para JSON
+        .then(res => res.json())
+
+        // Recebe os filmes
+        .then(Series => {
+
+            const tabela = document.getElementById("tabelaSeries");
+
+            Series.forEach(serie => {
+
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${serie.id}</td>
+                        <td>${serie.nome}</td>
+                        <td>${serie.genero}</td>
+                    </tr>
+                `;
+
+            });
+
+        })
+
+        // Trata possíveis erros
+        .catch(erro => {
+
+            console.log(erro);
+
+            alert("Erro ao carregar as Series.");
+
+        });
+
+    </script>

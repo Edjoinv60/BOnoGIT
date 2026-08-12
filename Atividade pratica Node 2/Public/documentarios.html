@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDIFLIX</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<!-- CONTEÚDO -->
+<main class="container">
+
+    <a href="index.html" class="voltar">
+        ← Voltar
+    </a>
+
+    <h1>Filmes</h1>
+
+    <p class="subtitulo">
+        Confira nosso catálogo de Documentários
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Gênero</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabelaDocumentarios">
+        </tbody>
+
+    </table>
+    
+</main>
+
+<script>
+
+        // Busca os filmes no servidor
+        fetch("/documentarios")
+
+        // Converte a resposta para JSON
+        .then(res => res.json())
+
+        // Recebe os filmes
+        .then(documentarios => {
+
+            const tabela = document.getElementById("tabelaDocumentarios");
+
+            documentarios.forEach(documentario => {
+
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${documentario.id}</td>
+                        <td>${documentario.nome}</td>
+                        <td>${documentario.genero}</td>
+                    </tr>
+                `;
+
+            });
+
+        })
+
+        // Trata possíveis erros
+        .catch(erro => {
+
+            console.log(erro);
+
+            alert("Erro ao carregar os filmes.");
+
+        });
+
+    </script>

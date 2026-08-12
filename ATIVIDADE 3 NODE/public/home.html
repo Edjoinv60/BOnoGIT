@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDIFLIX - Filmes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background: #000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 2px solid #e50914;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* MENU */
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e50914;
+        }
+
+        /* CONTEÚDO */
+        .container {
+            padding: 40px 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        /* TABELA */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        thead th {
+            background: #e50914;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        thead th:first-child {
+            border-radius: 6px 0 0 6px;
+        }
+
+        thead th:last-child {
+            border-radius: 0 6px 6px 0;
+        }
+
+        tbody tr {
+            background: #222;
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #333;
+            transform: scale(1.01);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        td {
+            padding: 18px 15px;
+            border: none;
+        }
+
+        td:first-child {
+            color: #e50914;
+            font-weight: bold;
+        }
+
+        td:nth-child(2) {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        td:nth-child(3) {
+            color: #aaa;
+        }
+
+        /* BOTÃO VOLTAR */
+        .voltar {
+            display: inline-block;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .voltar:hover {
+            background: #b20710;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 700px) {
+
+            header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <div class="logo">
+            EDIFLIX
+        </div>
+
+        <nav>
+            <a href="home.html">Início</a>
+            <a href="series.html">Séries</a>
+            <a href="documentarios.html">Documentários</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+    <main class="container">
+
+        <a href="home.html" class="voltar">
+            ← Voltar
+        </a>
+
+        <h1>Filmes</h1>
+
+        <p class="subtitulo">
+            Confira nosso catálogo de filmes
+        </p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Gênero</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabelafilmes">
+            </tbody>
+
+        </table>
+
+    </main>
+
+
+    <script>
+
+        // Busca os filmes no servidor
+        fetch("/filmes")
+
+        // Converte a resposta para JSON
+        .then(res => res.json())
+
+        // Recebe os filmes
+        .then(filmes => {
+
+            const tabela = document.getElementById("tabelafilmes");
+
+            filmes.forEach(filme => {
+
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${filme.id}</td>
+                        <td>${filme.nome}</td>
+                        <td>${filme.genero}</td>
+                    </tr>
+                `;
+
+            });
+
+        })
+
+        // Trata possíveis erros
+        .catch(erro => {
+
+            console.log(erro);
+
+            alert("Erro ao carregar os filmes.");
+
+        });
+
+    </script>
+
+</body>
+</html>
